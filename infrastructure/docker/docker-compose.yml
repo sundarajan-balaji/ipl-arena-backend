@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: ipl-arena-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ipl_arena
+      POSTGRES_USER: ipl_arena_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - ipl_arena_postgres_data:/var/lib/postgresql
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ipl_arena_user -d ipl_arena"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  ipl_arena_postgres_data:
